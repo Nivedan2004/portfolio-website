@@ -45,13 +45,13 @@ export const experience: ResumeEntry[] = [
     highlights: ["San Francisco, CA"],
     detail: "San Francisco, CA (Remote)",
     bullets: [
-      "Joined as the startup’s second engineer; shipped 390+ production pull requests and built full-stack services supporting growth from 0 to 15+ US law firm customers in one year.",
-      "Owned features from problem definition and system design through implementation, testing, and production readiness; made technical decisions and coordinated delivery with stakeholders.",
-      "Engineered a graph-based legal-intake questionnaire system using NestJS, TypeScript, and Supabase/PostgreSQL, with conditional branching, batched question delivery, flow validation, and row-level security.",
-      "Designed an asynchronous video-processing pipeline using FFmpeg and Cloud Run Jobs, with signed uploads and idempotent database operations to support safe retries; addressed database scaling limitations using PostgreSQL RPCs.",
-      "Built AI-powered intake and follow-up workflows integrating ElevenLabs, Twilio, OpenAI, and Vertex AI, including browser-based voice calls, webhook processing, and lead scoring.",
-      "Automated testing and deployment workflows with GitHub Actions CI/CD and structured cloud logging; reviewed pull requests for architecture, security, correctness, and maintainability.",
-      "Led SOC 2 Type II readiness and HIPAA compliance efforts; remediated penetration-test findings involving XSS, CSRF, authentication, session management, and access control, and automated dependency-security checks.",
+      "Owned product features as the startup’s second engineer, taking requirements through design, testing, and production.",
+      "Contributed to 70% better lead response, 24× faster conversions, and $22.3M in additional client revenue through AI-powered intake and follow-up features.",
+      "Built REST APIs and graph-based intake workflows with NestJS, TypeScript, and PostgreSQL, supporting conditional routing, flow validation, and row-level security.",
+      "Automated lead intake and follow-ups with ElevenLabs, Twilio, OpenAI, and Vertex AI, enabling browser-based voice calls, webhook integrations, and lead scoring.",
+      "Built asynchronous video processing with FFmpeg and Cloud Run Jobs, using signed uploads, idempotent database operations, and PostgreSQL RPCs for reliable retries and scaling.",
+      "Improved release reliability with GitHub Actions CI/CD, automated testing and deployment, code reviews, and structured cloud logging.",
+      "Advanced SOC 2 Type II readiness and HIPAA remediation by resolving XSS, CSRF, authentication, and access control findings and automating dependency-security checks.",
     ],
   },
   {
@@ -115,26 +115,70 @@ export const education: ResumeEntry[] = [
 ];
 export const projects = [
   {
+    name: "IncidentPing",
+    category: "Incident response",
+    githubUrl: "https://github.com/Nivedan2004/incidentping",
+    label: "From the first alert to the first health check.",
+    stack: "NestJS · AWS Lambda · DynamoDB · Linq · Gemini",
+    impact: {
+      kicker: "From alert to investigation",
+      heading: "Bring incident triage into the conversation.",
+      points: [
+        { title: "Alert via RCS", text: "Deliver incident alerts through Linq." },
+        { title: "Investigate in context", text: "Review Sentry issues, inspect GitHub code, and run health checks." },
+      ],
+    },
+    storyHeading: "The starting point",
+    outcomeHeading: "What I built",
+    detail:
+      "When an incident alert comes in, the next steps often span several tools. I built IncidentPing to bring the alert and the first investigation steps into one conversation.\n\nThe assistant runs on AWS Lambda and uses DynamoDB to retain conversation history and deduplicate events. I secured incoming webhooks with signature verification, scoped AWS access with IAM, and automated CI and release packaging.",
+  },
+  {
     name: "Learnify",
+    category: "Learning platform",
     githubUrl: "https://github.com/Nivedan2004/Learnify",
     label: "Less noise. Better learning.",
     stack: "Next.js · NeonDB · Tailwind",
+    storyHeading: "The problem I wanted to solve",
+    outcomeHeading: "What happened next",
     detail:
       "When I used ChatGPT to study, the answers were often too long and short on visuals. I built Learnify to make topics click through focused explanations, visual learning material, and questions that check understanding.\n\nProfessors at RV University brought Learnify into their classes, and students used it to prepare for a quiz. They told me it helped them earn better grades; classmates later returned for exam preparation. What began as a project for my report became a tool people chose to study with.",
   },
   {
     name: "Japan Visa Data Analysis",
+    category: "Data engineering",
     githubUrl: "https://github.com/Nivedan2004/Japan-Data-Analysis",
     label: "Making messy data useful.",
     stack: "PySpark · Plotly · Python",
+    impact: {
+      kicker: "From scattered records to clearer insights",
+      heading: "Make the data make sense.",
+      points: [
+        { title: "Clean & standardize", text: "Reconcile records and country names with PySpark." },
+        { title: "Explore visually", text: "Turn cleaned data into interactive Plotly visualizations." },
+      ],
+    },
+    storyHeading: "The starting point",
+    outcomeHeading: "What I learned",
     detail:
       "This one started as a requirement for my data engineering course. I chose Japan’s visa data as a way to explore a practical question: how do you turn scattered public records into trends someone can actually understand?\n\nBefore I could answer that, I had to make the data consistent—cleaning records, reconciling country names, and standardizing datasets with PySpark. I then built interactive visualizations to explore the results. The project taught me how much of useful data engineering happens before you ever draw a chart.",
   },
   {
     name: "ColdChain IQ",
+    category: "Route intelligence",
     githubUrl: "https://github.com/advik-holalu/ColdChainIQ",
     label: "The route matters as much as the destination.",
     stack: "Python · GeoPandas · Streamlit",
+    impact: {
+      kicker: "From spoiled groceries to a better route",
+      heading: "Protect what’s being delivered.",
+      points: [
+        { title: "Assess heat exposure", text: "Combine heat-island data with temperature thresholds." },
+        { title: "Compare routes", text: "Evaluate spoilage risk alongside delivery distance." },
+      ],
+    },
+    storyHeading: "The starting point",
+    outcomeHeading: "What we built",
     detail:
       "The idea started with spoiled groceries. My friends and I had ordered food that arrived in poor condition, and it made us question what happened between dispatch and delivery. Conversations with people in healthcare brought up a more serious version of the same problem: temperature-sensitive vaccines going to waste.\n\nWe built ColdChain IQ to explore how delivery routes could account for heat exposure alongside distance. Using heat-island data, route information, and temperature thresholds, it assesses where spoilage risk could rise along a journey. Our goal was to help delivery teams choose routes that better protect what they’re carrying.",
   },

@@ -194,21 +194,13 @@ export default function Home() {
                 <h3>{project.name}</h3>
                 <p>{project.label}</p>
               </div>
-              <span className="project-category">
-                {
-                  [
-                    "Learning platform",
-                    "Data engineering",
-                    "Route intelligence",
-                  ][index]
-                }
-              </span>
+              <span className="project-category">{project.category}</span>
               <span className="project-toggle">
                 <Plus size={18} />
               </span>
             </summary>
             <div className="project-detail project-case-study">
-              {index === 0 ? (
+              {!project.impact ? (
                 <div className="project-impact">
                   <div className="project-impact-heading">
                     <span>From a report to real classrooms</span>
@@ -232,58 +224,28 @@ export default function Home() {
               ) : (
                 <div className="project-impact">
                   <div className="project-impact-heading">
-                    <span>
-                      {index === 1
-                        ? "From scattered records to clearer insights"
-                        : "From spoiled groceries to a better route"}
-                    </span>
-                    <h4>
-                      {index === 1
-                        ? "Make the data make sense."
-                        : "Protect what’s being delivered."}
-                    </h4>
+                    <span>{project.impact.kicker}</span>
+                    <h4>{project.impact.heading}</h4>
                   </div>
                   <dl className="project-focus-points">
-                    <div>
-                      <dt>
-                        {index === 1
-                          ? "Clean & standardize"
-                          : "Assess heat exposure"}
-                      </dt>
-                      <dd>
-                        {index === 1
-                          ? "Reconcile records and country names with PySpark."
-                          : "Combine heat-island data with temperature thresholds."}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>
-                        {index === 1 ? "Explore visually" : "Compare routes"}
-                      </dt>
-                      <dd>
-                        {index === 1
-                          ? "Turn cleaned data into interactive Plotly visualizations."
-                          : "Evaluate spoilage risk alongside delivery distance."}
-                      </dd>
-                    </div>
+                    {project.impact.points.map((point) => (
+                      <div key={point.title}>
+                        <dt>{point.title}</dt>
+                        <dd>{point.text}</dd>
+                      </div>
+                    ))}
                   </dl>
                 </div>
               )}
               <div className="project-story">
                 <h4 className="project-caption">
-                  {index === 0
-                    ? "The problem I wanted to solve"
-                    : "The starting point"}
+                  {project.storyHeading}
                 </h4>
                 <p>{project.detail.split("\n\n")[0]}</p>
               </div>
               <div className="project-outcome">
                 <h4 className="project-caption">
-                  {index === 0
-                    ? "What happened next"
-                    : index === 1
-                      ? "What I learned"
-                      : "What we built"}
+                  {project.outcomeHeading}
                 </h4>
                 <p>{project.detail.split("\n\n")[1]}</p>
               </div>
