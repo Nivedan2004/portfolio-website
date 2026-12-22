@@ -23,9 +23,9 @@ export async function GET() {
     "Simulated database connection timeout after 5000ms.",
   );
 
-  // Use a separate fingerprint to create a new Sentry issue
+  // Create a new Sentry issue to test the AWS webhook
   Sentry.captureException(error, {
-    fingerprint: ["incidentping-database-timeout-v4"],
+    fingerprint: ["incidentping-database-timeout-v7"],
     tags: {
       component: "database",
       source: "incidentping-test",

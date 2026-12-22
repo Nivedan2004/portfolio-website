@@ -29,7 +29,7 @@ See [docs/CALENDAR_SETUP.md](docs/CALENDAR_SETUP.md) for the one-time connection
 ## Content and artwork
 
 - Edit résumé-backed copy and social URLs in `lib/content.ts`.
-- The header links to `public/resume-public.pdf`. The same phone-free PDF is available at `public/resume.pdf` for existing links.
+- The header links to `public/resume-public.pdf`. The same PDF is available at `public/resume.pdf` for existing links.
 - Agent instructions and factual knowledge live separately under `content/`, for owner review before uploading.
 - `public/images/portrait-base-transparent.png` and `simba-head.png` are the optimized separate layers. `assets/source/` preserves imagegen output. The supplied illustration is preserved at the repository root; only Simba’s head transforms.
 - Pointer movement is bounded to ±5° rotation, ±4px horizontal and ±3px vertical translation. Touch and reduced-motion users see a neutral pose. Motion listeners and frames are cleaned up; hidden tabs pause work.

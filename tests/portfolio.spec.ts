@@ -17,9 +17,17 @@ test("routes, keyboard expansion, destinations, and browser history", async ({
   await entry.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(entry).toHaveAttribute("open", "");
-  await expect(entry).toContainText("390+ production pull requests");
+  await expect(entry).toContainText("$22.3M in additional client revenue");
   await page.keyboard.press("Enter");
   await expect(entry).not.toHaveAttribute("open", "");
+  const incidentPing = page.locator(".project").first();
+  await expect(incidentPing.getByRole("heading", { level: 3 })).toHaveText("IncidentPing");
+  await incidentPing.locator("summary").click();
+  await expect(incidentPing).toHaveAttribute("open", "");
+  await expect(incidentPing).toContainText("Review Sentry issues");
+  await expect(
+    incidentPing.getByRole("link", { name: "View IncidentPing on GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/Nivedan2004/incidentping");
   await page.getByRole("link", { name: "Contact me", exact: true }).click();
   await expect(page).toHaveURL("/contact");
   await expect(
@@ -42,9 +50,11 @@ test("routes, keyboard expansion, destinations, and browser history", async ({
     "target",
     "_blank",
   );
-  const pdf = await request.get("/resume.pdf");
-  expect(pdf.ok()).toBeTruthy();
-  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+  for (const path of ["/resume-public.pdf", "/resume.pdf"]) {
+    const pdf = await request.get(path);
+    expect(pdf.ok()).toBeTruthy();
+    expect(pdf.headers()["content-type"]).toContain("application/pdf");
+  }
   await page.goBack();
   await expect(page).toHaveURL("/");
   expect(errors).toEqual([]);
